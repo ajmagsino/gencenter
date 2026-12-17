@@ -1,0 +1,22 @@
+# secrets and local settings
+.env
+.env.*
+!.env.example
+cloner/config/cloner.json
+
+# your data: library, media, clone projects, uploads, logs
+/data/
+/library/
+/fonts/
+
+# build output and tools
+node_modules/
+dist/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.playwright-mcp/
+cloner/output/
+
+.DS_Store
+cloner/scripts/package-lock.json

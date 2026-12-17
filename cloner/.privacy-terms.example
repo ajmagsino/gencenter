@@ -1,0 +1,9 @@
+# Copy to .privacy-terms (git-ignored) and list, one per line, every name that must never
+# appear in this repo: your company, brands, products, people, internal tools, accounts.
+# Each line is an extended regex, matched case-insensitively.
+# examples (replace these):
+acme corp
+acmewidget
+jane doe
+# your ticket / ad id format, e.g.:
+\bB1[0-9]{3}\b

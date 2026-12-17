@@ -1,0 +1,56 @@
+{
+ "_comment": "Copy to config/cloner.json (git-ignored). Paths are relative to this skill folder unless absolute. See README.md and adapters/*.md.",
+
+ "projects_dir": "output/projects",
+ "library": {"products": "library/products", "cast": "library/cast"},
+ "format": {"width": 720, "height": 1280, "fps": 30, "aspect": "9:16"},
+ "ffmpeg": "ffmpeg",
+ "ffprobe": "ffprobe",
+ "hooks": 4,
+
+ "llm": {
+  "provider": "agent",
+  "vision_batch": 0,
+  "cli": {
+   "command": ["claude", "-p", "{prompt}", "--tools", "Read,Write", "--permission-mode", "acceptEdits",
+               "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence", "--output-format", "json"],
+   "timeout": 2400
+  },
+  "openai": {"base_url": "https://api.openai.com/v1", "model": "YOUR-VISION-MODEL", "api_key_env": "OPENAI_API_KEY", "max_images": 60}
+ },
+
+ "copywriter": {"name": "the copywriter", "persona_file": null},
+ "cast": {"one_product_per_face": true},
+
+ "generation": {
+  "parallel": 3,
+  "clip_parallel": 6,
+  "image":     {"command": ["adapters/kie/kie_image.sh", "--model", "nb2", "--aspect", "{aspect}", "--resolution", "1K", "--prompt", "{prompt}", "{refs}", "--out", "{out}"], "ref_flag": "--ref", "max_refs": 8},
+  "plate":     {"command": ["adapters/kie/kie_image.sh", "--model", "gpt25", "--aspect", "{aspect}", "--prompt", "{prompt}", "--out", "{out}"]},
+  "character": {"command": ["adapters/kie/kie_image.sh", "--model", "nb2", "--aspect", "{aspect}", "--resolution", "1K", "--prompt", "{prompt}", "--out", "{out}"]},
+  "video":     {"command": ["adapters/kie/kie_video.sh", "--model", "kling", "--resolution", "720p", "--aspect", "{aspect}", "--duration", "{duration}", "--image", "{image}", "--prompt", "{prompt}", "--out", "{out}"], "min_seconds": 3, "max_seconds": 15, "timeout": 2400},
+  "music":     {"command": ["adapters/kie/kie_music.sh", "--prompt", "{prompt}", "--instrumental", "--style", "{style}", "--title", "{title}", "--duration", "{seconds}", "--out", "{out}"], "timeout": 1500}
+ },
+
+ "voice": {
+  "tts": "elevenlabs",
+  "align": "elevenlabs",
+  "stt": "elevenlabs",
+  "elevenlabs": {"api_key_env": "ELEVENLABS_API_KEY", "model_id": "eleven_v3",
+                 "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.1}},
+  "whisper": {"bin": "whisper-cli", "model": "~/models/ggml-base.en.bin"},
+  "command": {"command": ["adapters/local/local_gen.py", "tts", "--voice", "{voice}", "--text", "{text}", "--out", "{out}"]},
+  "voices": {
+   "male":   [{"name": "Narrator M1", "id": "YOUR-VOICE-ID"}, {"name": "Narrator M2", "id": "YOUR-VOICE-ID"}],
+   "female": [{"name": "Narrator F1", "id": "YOUR-VOICE-ID"}, {"name": "Narrator F2", "id": "YOUR-VOICE-ID"}]
+  },
+  "speeds": ["1.0", "1.2"]
+ },
+
+ "music": {"volume": 0.15},
+ "captions": {"on": true, "style": "bold", "font": "Montserrat", "bold": true, "size": 58, "height": 0.72,
+              "highlight": "#FFD400", "words_per": 3, "fonts_dir": null},
+
+ "spend": {"require_confirm": true, "currency": "credits",
+           "unit_costs": {"image": 8, "plate": 6, "character": 8, "clip_per_second": 6, "music_bed": 10}}
+}

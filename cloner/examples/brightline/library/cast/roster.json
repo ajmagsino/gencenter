@@ -1,0 +1,6 @@
+[
+ {"code": "K01", "name": "Maya", "casting_call": "late 20s urban commuter, East Asian, short black bob, practical rain jacket", "gender": "female", "age_band": "20s", "set": "core", "product_lock": "Brightline Beam"},
+ {"code": "K02", "name": "Theo", "casting_call": "40s office worker who cycles to work, white, salt-and-pepper beard, glasses", "gender": "male", "age_band": "40s", "set": "core", "product_lock": null},
+ {"code": "K03", "name": "Ade", "casting_call": "30s courier, Black, athletic, hi-vis vest", "gender": "male", "age_band": "30s", "set": "core", "product_lock": "Another Product"},
+ {"code": "N01", "name": "The Lamp Post", "casting_call": "a talking cartoon street lamp, novelty mascot", "gender": "male", "age_band": "n/a", "set": "novelty", "product_lock": null}
+]

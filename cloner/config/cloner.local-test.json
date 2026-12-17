@@ -1,0 +1,23 @@
+{
+ "_comment": "Zero-spend test config: every generation is a local stand-in (adapters/local/local_gen.py), voice is macOS `say` + whisper.cpp. Proves the plumbing; the output is not an ad. Pick llm.provider to taste.",
+ "projects_dir": "output/test-projects",
+ "library": {"products": "examples/brightline/library/products", "cast": "examples/brightline/library/cast"},
+ "hooks": 3,
+ "llm": {"provider": "agent"},
+ "generation": {
+  "image":     {"command": ["adapters/local/local_gen.py", "image", "--prompt", "{prompt}", "{refs}", "--out", "{out}"], "ref_flag": "--ref"},
+  "plate":     {"command": ["adapters/local/local_gen.py", "image", "--prompt", "{prompt}", "--out", "{out}"]},
+  "character": {"command": ["adapters/local/local_gen.py", "image", "--prompt", "{prompt}", "--out", "{out}"]},
+  "video":     {"command": ["adapters/local/local_gen.py", "video", "--image", "{image}", "--duration", "{duration}", "--out", "{out}"], "min_seconds": 2, "max_seconds": 15},
+  "music":     {"command": ["adapters/local/local_gen.py", "music", "--style", "{style}", "--seconds", "{seconds}", "--out", "{out}"]}
+ },
+ "voice": {
+  "tts": "command", "align": "whisper", "stt": "whisper",
+  "whisper": {"bin": "whisper-cli", "model": "~/models/ggml-base.en.bin"},
+  "command": {"command": ["adapters/local/local_gen.py", "tts", "--voice", "{voice}", "--text", "{text}", "--out", "{out}"]},
+  "voices": {"male": [{"name": "Daniel", "id": "Daniel"}], "female": [{"name": "Samantha", "id": "Samantha"}]},
+  "speeds": ["1.0", "1.15"]
+ },
+ "captions": {"font": "Helvetica"},
+ "spend": {"require_confirm": true}
+}

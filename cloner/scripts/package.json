@@ -1,0 +1,8 @@
+{
+  "name": "adcloner-intake",
+  "private": true,
+  "description": "Optional: lets the Ad Cloner read Meta Ad Library links (scripts/fbad.mjs).",
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

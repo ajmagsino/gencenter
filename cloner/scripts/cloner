@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# ad-cloner CLI. Usage: scripts/cloner <command> <project> [options]   (scripts/cloner -h)
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec "${ADCLONER_PYTHON:-python3}" -m adcloner "$@"

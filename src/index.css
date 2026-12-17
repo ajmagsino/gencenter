@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+
+/*
+  Two themes off one token set.
+
+  light — the stark editorial look from the wireframe: white ground, heavy
+          rules, uppercase micro-labels, one red accent.
+  dark  — media-first studio: near-black so the generated work is the only
+          thing on screen with colour.
+*/
+
+:root,
+:root[data-theme='light'] {
+  --bg: #f7f7f5;
+  --panel: #ffffff;
+  --panel-2: #fbfbfa;
+  --line: #1a1a1a;
+  --line-soft: #e2e2dd;
+  --ink: #111111;
+  --ink-dim: #5a5a55;
+  --ink-faint: #9a9a93;
+  --accent: #e8380d;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdeeea;
+  --ok: #1a7f4b;
+  --warn: #a86200;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --grid: #ececE6;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b0b0c;
+  --panel: #131315;
+  --panel-2: #191a1c;
+  --line: #2c2d31;
+  --line-soft: #232427;
+  --ink: #f2f2f0;
+  --ink-dim: #9d9da3;
+  --ink-faint: #64646b;
+  --accent: #ff4d1c;
+  --accent-ink: #ffffff;
+  --accent-soft: #2a1410;
+  --ok: #3ddc91;
+  --warn: #ffb245;
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+  --grid: #1a1b1d;
+}
+
+@theme inline {
+  /*
+    Named `canvas`, not `bg` — a token called `bg` produces the utility
+    `text-bg`, which Tailwind's candidate parser will not compile.
+  */
+  --color-canvas: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-grid: var(--grid);
+
+  --font-sans:
+    ui-sans-serif, -apple-system, 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/*
+  These live in @layer components so Tailwind utilities still win over them.
+  Unlayered rules beat everything in @layer utilities, which silently breaks
+  every text-* and font-size utility applied alongside them.
+*/
+@layer components {
+  /* Uppercase micro-label used throughout the control rail. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Slim scrollbars so the rail and stage don't fight for width. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* The checkerboard behind media that hasn't arrived yet. */
+.hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--grid) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--ink) 7%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fadeup {
+  animation: fadeup 0.22s ease-out both;
+}
+
+/*
+  No `button { font: inherit; color: inherit }` reset here — Tailwind's
+  preflight already does it inside @layer base, where utilities can override
+  it. Repeating it unlayered would outrank every text-* utility.
+*/
+textarea {
+  resize: vertical;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
